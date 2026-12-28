@@ -1,0 +1,42 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: CloudSentinel AI cross-account read-only resource discovery role.
+Parameters:
+  ExternalId:
+    Type: String
+    NoEcho: true
+    Description: Unique CloudSentinel connection External ID.
+Resources:
+  CloudSentinelReadOnlyRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: CloudSentinelReadOnlyRole
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+        - Effect: Allow
+          Principal:
+            AWS: arn:aws:iam::980417506449:role/CloudSentinelBackendRole
+          Action: sts:AssumeRole
+          Condition:
+            StringEquals:
+              sts:ExternalId:
+                Ref: ExternalId
+      Policies:
+      - PolicyName: CloudSentinelDiscoveryReadOnly
+        PolicyDocument:
+          Version: '2012-10-17'
+          Statement:
+          - Effect: Allow
+            Action:
+            - ec2:DescribeRegions
+            - ec2:DescribeInstances
+            - ec2:DescribeVolumes
+            - ec2:DescribeAddresses
+            Resource: '*'
+Outputs:
+  CloudSentinelRoleArn:
+    Description: CloudSentinel customer role ARN.
+    Value:
+      Fn::GetAtt:
+      - CloudSentinelReadOnlyRole
+      - Arn

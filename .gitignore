@@ -5,3 +5,6 @@ __pycache__/
 *.pyc
 .env
 .aws/
+# CloudSentinel customer connection secrets
+customer_external_id.txt
+src/customer_external_id.txt
