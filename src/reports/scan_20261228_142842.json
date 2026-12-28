@@ -1,0 +1,10 @@
+{
+    "project": "CloudSentinel AI",
+    "scan_time": "2026-12-28T14:28:41.324430+00:00",
+    "scan_status": "failed",
+    "regions_scanned": [],
+    "total_findings": 0,
+    "findings": [],
+    "region_errors": [],
+    "region_discovery_error": "An error occurred (UnauthorizedOperation) when calling the DescribeRegions operation: You are not authorized to perform this operation. User: arn:aws:iam::980417506449:user/cloudsentinal-dev is not authorized to perform: ec2:DescribeRegions because no identity-based policy allows the ec2:DescribeRegions action. Go to https://ap-south-1.console.aws.amazon.com/iam/home?region=ap-south-1#/authorization-details/2m1idcqy4vtz4ty6ci31cncva for complete details, or call the GetRequestAuthorizationDetails API with the following authorization id: 2m1idcqy4vtz4ty6ci31cncva"
+}

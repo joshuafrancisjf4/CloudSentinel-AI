@@ -1,0 +1,72 @@
+{
+    "project": "CloudSentinel AI",
+    "report_type": "synthetic_demo",
+    "synthetic_data": true,
+    "generated_at": "2026-12-28T15:00:23.706378+00:00",
+    "scan_status": "demo_completed",
+    "regions_scanned": [
+        "ap-south-1"
+    ],
+    "total_findings": 3,
+    "findings": [
+        {
+            "service": "EBS",
+            "resource_id": "vol-demo123",
+            "finding_type": "unattached_volume",
+            "name": "Unused-Database-Volume",
+            "tags": {
+                "Name": "Unused-Database-Volume",
+                "Environment": "Development"
+            },
+            "size_gb": 100,
+            "volume_type": "gp3",
+            "availability_zone": "ap-south-1a",
+            "region": "ap-south-1",
+            "severity": "medium",
+            "recommendation": "Review whether this volume is required. Snapshot or delete only after approval.",
+            "estimated_monthly_cost_usd": 8.0,
+            "cost_estimate_status": "estimated",
+            "cost_estimate_note": "Estimated EBS storage cost using the configured regional rate. Actual billing may vary."
+        },
+        {
+            "service": "EC2",
+            "resource_id": "eipalloc-demo123",
+            "finding_type": "unassociated_elastic_ip",
+            "name": "Unused-Public-IP",
+            "tags": {
+                "Name": "Unused-Public-IP"
+            },
+            "public_ip": "203.0.113.10",
+            "region": "ap-south-1",
+            "severity": "medium",
+            "recommendation": "Review this unassociated Elastic IP. Release only after approval.",
+            "estimated_monthly_cost_usd": 3.65,
+            "cost_estimate_status": "estimated",
+            "cost_estimate_note": "Reference estimate based on the public IPv4 hourly rate. Actual charges may vary by address and billing conditions."
+        },
+        {
+            "service": "EC2",
+            "resource_id": "i-demo123",
+            "finding_type": "stopped_instance",
+            "name": "Old-Development-Server",
+            "tags": {
+                "Name": "Old-Development-Server",
+                "Environment": "Development"
+            },
+            "instance_type": "t3.micro",
+            "availability_zone": "ap-south-1a",
+            "region": "ap-south-1",
+            "severity": "low",
+            "recommendation": "Review whether the instance is still required. Attached EBS storage may continue to incur costs.",
+            "estimated_monthly_cost_usd": 0.0,
+            "cost_estimate_status": "partial",
+            "cost_estimate_note": "Stopped EC2 instances generally have no compute charge. Attached EBS storage and other associated resources may still incur charges."
+        }
+    ],
+    "cost_summary": {
+        "currency": "USD",
+        "known_estimated_monthly_cost_usd": 11.65,
+        "priced_findings_count": 2,
+        "note": "Synthetic demonstration data. EBS rate is illustrative, not verified live pricing. These values are not actual AWS billing charges."
+    }
+}
